@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OnlyLux - Perfumes de Lujo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* Variables de colores y estilos base */
+        :root {
+            --pale-pink: #f8e2e7;
+            --soft-pink: #e8c4cc;
+            --medium-pink: #d9a6b3;
+            --dark-pink: #c98797;
+            --black: #2c2c2c;
+            --white: #ffffff;
+            --light-gray: #f9f9f9;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header y Navegación */
+        header {
+            background-color: var(--white);
+            color: var(--black);
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            border-bottom: 1px solid var(--pale-pink);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--dark-pink);
+            text-decoration: none;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .logo span {
+            color: var(--black);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        nav ul li a:hover {
+            color: var(--dark-pink);
+        }
+
+        nav ul li a.active {
+            color: var(--dark-pink);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--dark-pink);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after, nav ul li a.active::after {
+            width: 100%;
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-icons a {
+            color: var(--black);
+            margin-left: 1.2rem;
+            font-size: 1.3rem;
+            transition: var(--transition);
+        }
+
+        .header-icons a:hover {
+            color: var(--dark-pink);
+        }
+
+        .cart-count {
+            background-color: var(--dark-pink);
+            color: var(--white);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+            position: absolute;
+            top: -8px;
+            right: -8px;
+        }
+
+        .cart-icon {
+            position: relative;
+        }
+
+        /* Secciones de contenido */
+        .content-section {
+            display: none;
+            padding: 3rem 0;
+            min-height: 70vh;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* Banner Principal */
+        .banner {
+            background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), url('https://images.unsplash.com/photo-1544468266-6a8948001c78?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--black);
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .banner h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Dancing Script', cursive;
+            color: var(--dark-pink);
+        }
+
+        .banner p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            font-style: italic;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--dark-pink);
+            color: var(--white);
+            padding: 0.9rem 2.5rem;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .btn:hover {
+            background-color: var(--medium-pink);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(201, 135, 151, 0.3);
+        }
+
+        /* Sección de Productos */
+        .products-section {
+            background-color: var(--light-gray);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3.5rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--black);
+            display: inline-block;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .section-title h2::after {
+            content: '';
+            display: block;
+            width: 60%;
+            height: 3px;
+            background-color: var(--dark-pink);
+            margin: 0.8rem auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--pale-pink);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            height: 320px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.08);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--dark-pink);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .product-info {
+            padding: 1.8rem;
+        }
+
+        .product-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.7rem;
+            color: var(--black);
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .product-info p {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+            line-height: 1.7;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark-pink);
+            margin-bottom: 1.5rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            justify-content: center;
+        }
+
+        .quantity-btn {
+            background-color: var(--pale-pink);
+            border: none;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: 50%;
+            font-size: 1.2rem;
+            color: var(--dark-pink);
+        }
+
+        .quantity-btn:hover {
+            background-color: var(--soft-pink);
+        }
+
+        .quantity-input {
+            width: 60px;
+            height: 35px;
+            text-align: center;
+            border: 1px solid var(--pale-pink);
+            margin: 0 0.8rem;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background-color: var(--black);
+            color: var(--white);
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 1rem;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 1px;
+        }
+
+        .add-to-cart:hover {
+            background-color: var(--dark-pink);
+            transform: translateY(-2px);
+        }
+
+        /* Sección de Reseñas */
+        .reviews {
+            background-color: var(--pale-pink);
+            padding: 5rem 0;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .review-card {
+            background-color: var(--white);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            color: var(--black);
+            font-size: 1.2rem;
+        }
+
+        .stars {
+            color: var(--dark-pink);
+        }
+
+        .review-text {
+            font-style: italic;
+            color: #555;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        /* Sección de Blog */
+        .blog {
+            padding: 5rem 0;
+            background-color: var(--white);
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .blog-card {
+            background-color: var(--light-gray);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .blog-image {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .blog-card:hover .blog-image img {
+            transform: scale(1.05);
+        }
+
+        .blog-card-content {
+            padding: 1.8rem;
+        }
+
+        .blog-card-content h3 {
+            margin-bottom: 0.8rem;
+            color: var(--black);
+            font-size: 1.4rem;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .blog-card-content p {
+            color: #666;
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .read-more {
+            color: var(--dark-pink);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .read-more:hover {
+            color: var(--black);
+            transform: translateX(5px);
+        }
+
+        /* Sección de Contacto */
+        .contact {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 5rem 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .contact-info h3, .business-hours h3 {
+            margin-bottom: 1.8rem;
+            color: var(--pale-pink);
+            font-size: 1.5rem;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .contact-info p, .business-hours p {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            font-size: 1.05rem;
+        }
+
+        .contact-info i, .business-hours i {
+            margin-right: 0.8rem;
+            color: var(--pale-pink);
+            width: 20px;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            margin-top: 1.8rem;
+        }
+
+        .social-links a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 42px;
+            height: 42px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 1rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--pale-pink);
+            color: var(--black);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 2.5rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            margin-left: 1.8rem;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.05rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--pale-pink);
+        }
+
+        /* Carrito de Compras */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 380px;
+            height: 100%;
+            background-color: var(--white);
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+            z-index: 1001;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 2px solid var(--pale-pink);
+        }
+
+        .cart-header h3 {
+            font-size: 1.8rem;
+            color: var(--black);
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--dark-pink);
+            transition: var(--transition);
+        }
+
+        .close-cart:hover {
+            transform: rotate(90deg);
+        }
+
+        .cart-items {
+            margin-bottom: 2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--pale-pink);
+        }
+
+        .cart-item-image {
+            width: 90px;
+            height: 90px;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-right: 1.2rem;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--black);
+            font-size: 1.1rem;
+        }
+
+        .cart-item-price {
+            color: var(--dark-pink);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .cart-item-quantity button {
+            background-color: var(--pale-pink);
+            border: none;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            border-radius: 50%;
+            color: var(--dark-pink);
+            font-weight: bold;
+        }
+
+        .cart-item-quantity input {
+            width: 45px;
+            height: 28px;
+            text-align: center;
+            border: 1px solid var(--pale-pink);
+            margin: 0 0.5rem;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        .remove-item {
+            color: #ff6b6b;
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .remove-item:hover {
+            text-decoration: underline;
+        }
+
+        .cart-total {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: right;
+            margin-bottom: 2rem;
+            color: var(--black);
+            padding-top: 1rem;
+            border-top: 2px solid var(--pale-pink);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background-color: var(--dark-pink);
+            color: white;
+            border: none;
+            padding: 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .checkout-btn:hover {
+            background-color: var(--black);
+            transform: translateY(-3px);
+        }
+
+        /* Páginas específicas */
+        .page-content {
+            padding: 5rem 0;
+            min-height: 60vh;
+        }
+
+        .about-content, .blog-content-page {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-content h2, .blog-content-page h2 {
+            color: var(--black);
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 3rem;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .about-content p, .blog-content-page p {
+            margin-bottom: 1.8rem;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .about-content h3 {
+            color: var(--dark-pink);
+            margin: 2.5rem 0 1.2rem;
+            font-size: 1.8rem;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .category-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--black);
+            font-size: 3.5rem;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 1.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 1rem;
+            }
+            
+            .banner h1 {
+                font-size: 3.2rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .footer-links {
+                margin-top: 1.5rem;
+            }
+            
+            .footer-links a {
+                margin: 0 0.8rem;
+            }
+            
+            .cart-modal {
+                width: 100%;
+            }
+            
+            .category-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header y Navegación -->
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo" data-section="inicio">Only<span>Lux</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#" data-section="inicio" class="active">Inicio</a></li>
+                    <li><a href="#" data-section="hombre">Hombre</a></li>
+                    <li><a href="#" data-section="mujer">Mujer</a></li>
+                    <li><a href="#" data-section="nosotros">Acerca de Nosotros</a></li>
+                    <li><a href="#" data-section="blog">Blog</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <a href="#" class="search-icon"><i class="fas fa-search"></i></a>
+                <a href="#" class="user-icon"><i class="fas fa-user"></i></a>
+                <a href="#" class="cart-icon" id="cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main id="main-content">
+        <!-- Sección Inicio -->
+        <section id="inicio" class="content-section active">
+            <!-- Banner Principal -->
+            <div class="banner">
+                <div class="container">
+                    <h1 class="cursive">OnlyLux - La Esencia del Lujo</h1>
+                    <p>Descubre nuestra exclusiva colección de fragancias que capturan la elegancia y sofisticación en cada gota.</p>
+                    <a href="#" class="btn" data-section="mujer">Explorar Colección</a>
+                </div>
+            </div>
+
+            <!-- Reseñas de Clientes -->
+            <section class="reviews">
+                <div class="container">
+                    <div class="section-title">
+                        <h2 class="cursive">Reseñas de Clientes</h2>
+                    </div>
+                    <div class="reviews-grid">
+                        <div class="review-card">
+                            <div class="review-header">
+                                <span class="reviewer-name">María González</span>
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="review-text">"La fragancia Rose Velvet es simplemente exquisita. Dura todo el día y recibo cumplidos constantemente. Definitivamente volveré a comprar."</p>
+                        </div>
+                        
+                        <div class="review-card">
+                            <div class="review-header">
+                                <span class="reviewer-name">Carlos Rodríguez</span>
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                            <p class="review-text">"Noir Essence es justo lo que estaba buscando. Una fragancia sofisticada que no es demasiado abrumadora. El empaque también es de primera calidad."</p>
+                        </div>
+                        
+                        <div class="review-card">
+                            <div class="review-header">
+                                <span class="reviewer-name">Ana Martínez</span>
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="review-text">"Excelente servicio al cliente y productos de alta calidad. Océan Breeze es mi nueva fragancia favorita para el día a día. ¡Altamente recomendado!"</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Información de Contacto -->
+            <section class="contact">
+                <div class="container">
+                    <div class="section-title">
+                        <h2 class="cursive" style="color: var(--white);">Contáctanos</h2>
+                    </div>
+                    <div class="contact-grid">
+                        <div class="contact-info">
+                            <h3 class="cursive">Información de Contacto</h3>
+                            <p><i class="fas fa-envelope"></i> onlylux@gmail.com</p>
+                            <p><i class="fas fa-phone"></i> 317 252 1335</p>
+                            <p><i class="fas fa-map-marker-alt"></i> Carrera 15 #88-64, Bogotá, Colombia</p>
+                            
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-pinterest"></i></a>
+                            </div>
+                        </div>
+                        
+                        <div class="business-hours">
+                            <h3 class="cursive">Horario de Atención</h3>
+                            <p><i class="fas fa-clock"></i> Lunes a Viernes: 9:00 a.m. - 6:00 p.m.</p>
+                            <p><i class="fas fa-clock"></i> Sábados: 10:00 a.m. - 4:00 p.m.</p>
+                            <p><i class="fas fa-clock"></i> Domingos: Cerrado</p>
+                        </div>
+                        
+                        <div class="newsletter">
+                            <h3 class="cursive">Programa de Fidelización</h3>
+                            <p>Únete a nuestro programa exclusivo y recibe beneficios especiales, descuentos y regalos.</p>
+                            <form>
+                                <input type="email" placeholder="Tu correo electrónico" style="width: 100%; padding: 0.9rem; margin-bottom: 1.2rem; border: none; border-radius: 5px; font-size: 1rem;">
+                                <button type="submit" class="btn" style="width: 100%;">Unirse al Programa</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Sección Hombre -->
+        <section id="hombre" class="content-section">
+            <div class="products-section">
+                <div class="container">
+                    <h2 class="category-title cursive">Fragancias para Hombres</h2>
+                    <div class="products-grid" id="products-hombre">
+                        <!-- Productos para hombres se cargarán aquí -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Mujer -->
+        <section id="mujer" class="content-section">
+            <div class="products-section">
+                <div class="container">
+                    <h2 class="category-title cursive">Fragancias para Mujeres</h2>
+                    <div class="products-grid" id="products-mujer">
+                        <!-- Productos para mujeres se cargarán aquí -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Acerca de Nosotros -->
+        <section id="nosotros" class="content-section">
+            <div class="page-content">
+                <div class="container">
+                    <div class="about-content">
+                        <h2 class="cursive">Acerca de OnlyLux</h2>
+                        <p>OnlyLux nació de la pasión por crear fragancias que capturen la esencia misma del lujo y la elegancia. Nuestra misión es ofrecer experiencias olfativas únicas que reflejen la personalidad y sofisticación de quienes nos eligen.</p>
+                        <p>Inspirados en las grandes casas de perfumería como Dior, Chanel, Givenchy, Carolina Herrera, Versace y Tom Ford, cada una de nuestras creaciones es el resultado de un meticuloso proceso de selección de ingredientes y un equilibrio perfecto entre tradición e innovación.</p>
+                        <p>Nuestro compromiso va más allá de ofrecer fragancias excepcionales; buscamos crear una comunidad de amantes del perfume que comparten nuestra pasión por la excelencia y el detalle.</p>
+                        <h3>Nuestro Lema</h3>
+                        <p><em>"La elegancia no es ser noticed, sino ser remembered"</em> - Esta filosofía guía cada aspecto de nuestro trabajo, desde la concepción de nuestras fragancias hasta la experiencia de compra que ofrecemos a nuestros clientes.</p>
+                        <h3>Nuestros Objetivos</h3>
+                        <p>• Crear fragancias que trasciendan el tiempo y las tendencias pasajeras.</p>
+                        <p>• Ofrecer una experiencia de compra personalizada y exclusiva.</p>
+                        <p>• Contribuir a la cultura del perfume a través de la educación y la inspiración.</p>
+                        <p>• Mantener los más altos estándares de calidad en cada uno de nuestros productos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Blog -->
+        <section id="blog" class="content-section">
+            <div class="blog">
+                <div class="container">
+                    <div class="section-title">
+                        <h2 class="cursive">Datos Curiosos sobre Perfumes</h2>
+                    </div>
+                    <div class="blog-grid">
+                        <div class="blog-card">
+                            <div class="blog-image">
+                                <img src="https://images.unsplash.com/photo-1544468266-6a8948001c78?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Historia del perfume">
+                            </div>
+                            <div class="blog-card-content">
+                                <h3 class="cursive">El Origen de la Perfumería</h3>
+                                <p>La perfumería tiene sus raíces en la antigua Mesopotamia y Egipto, donde se utilizaban aceites perfumados en rituales religiosos. Los primeros perfumes se creaban macerando flores, hierbas y especias en aceite.</p>
+                                <a href="#" class="read-more">Leer más <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        
+                        <div class="blog-card">
+                            <div class="blog-image">
+                                <img src="https://images.unsplash.com/photo-1595425837375-427345f6c0d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Notas olfativas">
+                            </div>
+                            <div class="blog-card-content">
+                                <h3 class="cursive">La Pirámide Olfativa</h3>
+                                <p>Los perfumes se estructuran en tres capas de notas: salida (las que percibimos primero), corazón (la esencia del perfume) y fondo (las que perduran más tiempo). Esta estructura crea la evolución única de cada fragancia.</p>
+                                <a href="#" class="read-more">Leer más <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        
+                        <div class="blog-card">
+                            <div class="blog-image">
+                                <img src="https://images.unsplash.com/photo-1615634263167-43c2d2c270e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Conservación de perfumes">
+                            </div>
+                            <div class="blog-card-content">
+                                <h3 class="cursive">Cómo Conservar tus Perfumes</h3>
+                                <p>Para mantener la calidad de tus fragancias, guárdalas en un lugar fresco y oscuro, lejos de la luz directa y cambios bruscos de temperatura. Evita agitarlas excesivamente y ciérralos bien después de cada uso.</p>
+                                <a href="#" class="read-more">Leer más <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2023 OnlyLux. Todos los derechos reservados.</p>
+            <div class="footer-links">
+                <a href="#">Términos y Condiciones</a>
+                <a href="#">Política de Privacidad</a>
+                <a href="#">Política de Devoluciones</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Carrito de Compras -->
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-header">
+            <h3 class="cursive">Tu Carrito de Compras</h3>
+            <button class="close-cart" id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <div class="empty-cart">Tu carrito está vacío</div>
+        </div>
+        <div class="cart-total" id="cart-total" style="display: none;">Total: $0</div>
+        <button class="checkout-btn" id="checkout-btn" style="display: none;">Proceder al Pago</button>
+    </div>
+
+    <script>
+        // Base de datos de productos con imágenes reales
+        const products = {
+            hombre: [
+                {
+                    id: 1,
+                    name: "Élégance Noir",
+                    description: "Una fragancia intensa con notas de sándalo, pachulí y bergamota. Ideal para ocasiones especiales y noches elegantes.",
+                    price: 245000,
+                    image: "https://images.pexels.com/photos/1082663/pexels-photo-1082663.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+                    badge: "Nuevo"
+                },
+                {
+                    id: 2,
+                    name: "Noir Essence",
+                    description: "Una fragancia audaz con notas de cuero, tabaco y vetiver. Para el hombre seguro y sofisticado.",
+                    price: 265000,
+                    image: "https://images.pexels.com/photos/965989/pexels-photo-965989.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+                    badge: "Exclusivo"
+                },
+                {
+                    id: 3,
+                    name: "Spartan Legacy",
+                    description: "Notas amaderadas con acentos de bergamota y pimienta negra. Energética y masculina.",
+                    price: 228000,
+                    image: "https://images.pexels.com/photos/2072167/pexels-photo-2072167.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+                    badge: "Clásico"
+                },
+                {
+                    id: 4,
+                    name: "Midnight Oud",
+                    description: "Una combinación exótica de oud, azafrán y ámbar. Misteriosa y seductora.",
+                    price: 295000,
+                    image: "https://images.pexels.com/photos/2072170/pexels-photo-2072170.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+                    badge: "Lujo"
+                }
+            ],
+            mujer: [
+                {
+                    id: 5,
+                    name: "Rose Velvet",
+                    description: "Una delicada combinación de rosas búlgaras, vainilla y almizcle blanco. Fragancia femenina y sofisticada.",
+                    price: 235000,
+                    image: "https://images.pexels.com/photos/1040427/pexels-photo-1040427.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+                    badge: "Más Vendido"
+                },
+                {
+                    id: 6,
+                    name: "Blossom Elegance",
+                    description: "Notas florales de jazmín, peonía y naranja blossom. Fresca y femenina para el día.",
+                    price: 232000,
+                    image: "https://images.pexels.com/photos/2072169/pexels-photo-2072169.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+                    badge: "Floral"
+                },
+                {
+                    id: 7,
+                    name: "Velvet Rose",
+                    description: "Una fragancia romántica con rosas, vainilla y sándalo. Elegante y sensual para la noche.",
+                    price: 248000,
+                    image: "https://images.pexels.com/photos/2072168/pexels-photo-2072168.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+                    badge: "Romántico"
+                },
+                {
+                    id: 8,
+                    name: "Divine Jasmine",
+                    description: "Una esencia celestial de jazmín, neroli y almizcle blanco. Sofisticada y duradera.",
+                    price: 275000,
+                    image: "https://images.pexels.com/photos/2072171/pexels-photo-2072171.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+                    badge: "Premium"
+                }
+            ]
+        };
+
+        // Funcionalidad del carrito de compras
+        document.addEventListener('DOMContentLoaded', function() {
+            const cartIcon = document.getElementById('cart-icon');
+            const cartModal = document.getElementById('cart-modal');
+            const closeCart = document.getElementById('close-cart');
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            const cartCount = document.querySelector('.cart-count');
+            const navLinks = document.querySelectorAll('nav a, .logo');
+            const contentSections = document.querySelectorAll('.content-section');
+            
+            let cart = [];
+            
+            // Inicializar la página
+            loadProducts();
+            
+            // Navegación entre secciones
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const sectionId = this.getAttribute('data-section');
+                    showSection(sectionId);
+                    
+                    // Actualizar clase activa en navegación
+                    navLinks.forEach(navLink => {
+                        navLink.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                });
+            });
+            
+            // Mostrar sección específica
+            function showSection(sectionId) {
+                contentSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                const targetSection = document.getElementById(sectionId);
+                if (targetSection) {
+                    targetSection.classList.add('active');
+                }
+            }
+            
+            // Cargar productos en las secciones correspondientes
+            function loadProducts() {
+                // Cargar productos para hombres
+                const productsHombreGrid = document.getElementById('products-hombre');
+                productsHombreGrid.innerHTML = '';
+                
+                products.hombre.forEach(product => {
+                    const productCard = createProductCard(product);
+                    productsHombreGrid.appendChild(productCard);
+                });
+                
+                // Cargar productos para mujeres
+                const productsMujerGrid = document.getElementById('products-mujer');
+                productsMujerGrid.innerHTML = '';
+                
+                products.mujer.forEach(product => {
+                    const productCard = createProductCard(product);
+                    productsMujerGrid.appendChild(productCard);
+                });
+            }
+            
+            // Crear tarjeta de producto
+            function createProductCard(product) {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}">
+                        ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+                    </div>
+                    <div class="product-info">
+                        <h3 class="cursive">${product.name}</h3>
+                        <p>${product.description}</p>
+                        <div class="product-price">$${product.price.toLocaleString()}</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus">-</button>
+                            <input type="text" class="quantity-input" value="1" readonly>
+                            <button class="quantity-btn plus">+</button>
+                        </div>
+                        <button class="add-to-cart" data-id="${product.id}">Añadir al Carrito</button>
+                    </div>
+                `;
+                
+                // Añadir event listeners a los controles de cantidad
+                const quantityControls = productCard.querySelector('.quantity-controls');
+                const minusBtn = quantityControls.querySelector('.minus');
+                const plusBtn = quantityControls.querySelector('.plus');
+                const quantityInput = quantityControls.querySelector('.quantity-input');
+                
+                minusBtn.addEventListener('click', function() {
+                    let currentValue = parseInt(quantityInput.value);
+                    if (currentValue > 1) {
+                        quantityInput.value = currentValue - 1;
+                    }
+                });
+                
+                plusBtn.addEventListener('click', function() {
+                    let currentValue = parseInt(quantityInput.value);
+                    quantityInput.value = currentValue + 1;
+                });
+                
+                // Añadir event listener al botón de añadir al carrito
+                const addToCartBtn = productCard.querySelector('.add-to-cart');
+                addToCartBtn.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    const productName = productCard.querySelector('h3').textContent;
+                    const productPrice = parseFloat(productCard.querySelector('.product-price').textContent.replace('$', '').replace(/\./g, ''));
+                    const productQuantity = parseInt(productCard.querySelector('.quantity-input').value);
+                    const productImage = productCard.querySelector('img').src;
+                    
+                    // Buscar el producto en todas las categorías
+                    let product = null;
+                    for (const category in products) {
+                        product = products[category].find(p => p.id === productId);
+                        if (product) break;
+                    }
+                    
+                    if (product) {
+                        // Verificar si el producto ya está en el carrito
+                        const existingProductIndex = cart.findIndex(item => item.id === productId);
+                        
+                        if (existingProductIndex !== -1) {
+                            // Si ya existe, actualizar la cantidad
+                            cart[existingProductIndex].quantity += productQuantity;
+                        } else {
+                            // Si no existe, añadir nuevo producto
+                            cart.push({
+                                id: productId,
+                                name: productName,
+                                price: productPrice,
+                                quantity: productQuantity,
+                                image: productImage
+                            });
+                        }
+                        
+                        updateCart();
+                        cartModal.style.display = 'block';
+                        
+                        // Mostrar mensaje de confirmación
+                        alert(`${productName} ha sido añadido al carrito.`);
+                    }
+                });
+                
+                return productCard;
+            }
+            
+            // Abrir y cerrar el carrito
+            cartIcon.addEventListener('click', function(e) {
+                e.preventDefault();
+                cartModal.style.display = 'block';
+            });
+            
+            closeCart.addEventListener('click', function() {
+                cartModal.style.display = 'none';
+            });
+            
+            // Actualizar el carrito
+            function updateCart() {
+                // Limpiar el carrito
+                cartItems.innerHTML = '';
+                
+                let total = 0;
+                
+                if (cart.length === 0) {
+                    cartItems.innerHTML = '<div class="empty-cart">Tu carrito está vacío</div>';
+                    cartTotal.style.display = 'none';
+                    checkoutBtn.style.display = 'none';
+                } else {
+                    cartTotal.style.display = 'block';
+                    checkoutBtn.style.display = 'block';
+                    
+                    // Añadir cada producto al carrito
+                    cart.forEach((item, index) => {
+                        const itemTotal = item.price * item.quantity;
+                        total += itemTotal;
+                        
+                        const cartItem = document.createElement('div');
+                        cartItem.className = 'cart-item';
+                        cartItem.innerHTML = `
+                            <div class="cart-item-image">
+                                <img src="${item.image}" alt="${item.name}">
+                            </div>
+                            <div class="cart-item-details">
+                                <div class="cart-item-name">${item.name}</div>
+                                <div class="cart-item-price">$${item.price.toLocaleString()}</div>
+                                <div class="cart-item-quantity">
+                                    <button class="quantity-btn minus" data-index="${index}">-</button>
+                                    <input type="text" class="quantity-input" value="${item.quantity}" readonly>
+                                    <button class="quantity-btn plus" data-index="${index}">+</button>
+                                </div>
+                                <button class="remove-item" data-index="${index}">Eliminar</button>
+                            </div>
+                        `;
+                        
+                        cartItems.appendChild(cartItem);
+                    });
+                }
+                
+                // Actualizar total y contador
+                cartTotal.textContent = `Total: $${total.toLocaleString()}`;
+                cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+                
+                // Añadir event listeners a los botones de cantidad y eliminar
+                document.querySelectorAll('.cart-item .minus').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        if (cart[index].quantity > 1) {
+                            cart[index].quantity--;
+                            updateCart();
+                        }
+                    });
+                });
+                
+                document.querySelectorAll('.cart-item .plus').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        cart[index].quantity++;
+                        updateCart();
+                    });
+                });
+                
+                document.querySelectorAll('.remove-item').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        cart.splice(index, 1);
+                        updateCart();
+                    });
+                });
+            }
+            
+            // Cerrar el carrito al hacer clic fuera de él
+            window.addEventListener('click', function(e) {
+                if (e.target === cartModal) {
+                    cartModal.style.display = 'none';
+                }
+            });
+            
+            // Procesar pago
+            checkoutBtn.addEventListener('click', function() {
+                if (cart.length > 0) {
+                    alert('¡Gracias por tu compra! Serás redirigido a la pasarela de pago.');
+                    cart = [];
+                    updateCart();
+                    cartModal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
